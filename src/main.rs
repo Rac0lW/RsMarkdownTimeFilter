@@ -40,7 +40,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                             r".\\".to_string()
                                 + current_day.as_ref()
                                 + r".\\"
-                                + e.file_name().to_str().unwrap(),
+                                + e.file_name().to_str().unwrap_or("invalid_name.md"),
                         ),
                     );
 
