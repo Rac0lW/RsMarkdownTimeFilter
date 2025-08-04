@@ -7,6 +7,9 @@ use clap::Parser;
 struct Args {
     #[arg(short, long, default_value_t = String::from("."))]
     path: String,
+
+    #[arg(short, long)]
+    delete_orginal: bool,
 }
 
 fn main() -> Result<(), Box<dyn Error>> {
@@ -41,7 +44,9 @@ fn main() -> Result<(), Box<dyn Error>> {
                         ),
                     );
 
-                    let _ = std::fs::remove_file(e.path());
+                    if args.delete_orginal {
+                        let _ = std::fs::remove_file(e.path());
+                    }
                 }
             }
         }
